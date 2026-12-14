@@ -127,6 +127,21 @@ An illustrated walkthrough of why dragging Microsoft apps to the Trash is not an
 
 Published on [DEV.to](https://dev.to/eugene-zimin/removing-microsofts-bloatware-12g7) on October 25, 2026.
 
+#### No libs - no pain! (Parts 1–3)
+A three-part story about Z-Exporter, an Obsidian plugin that exports a note to an editable Word document and a PDF from one shared set of styles and previews every page before anything is saved, without Pandoc, LaTeX, LibreOffice or Word itself.
+
+Part 1 explains why a dozen single-purpose export plugins turned every export into a loop of exporting, checking and fixing, and why a Rustacean ended up writing the replacement in TypeScript while keeping Node's dependency habit out of it.
+
+Published on [DEV.to](https://dev.to/eugene-zimin/no-libs-no-pain-hjg) on December 14, 2026.
+
+Part 2, "Opening the hood," follows a note from Obsidian's own renderer through a document model and a preset to the Word writer, which uses Word's built-in styles to stay editable and steps around Word's traps with line spacing and list numbering.
+
+Published on [DEV.to](https://dev.to/eugene-zimin/opening-the-hood-3c36) on December 14, 2026.
+
+Part 3, "The PDF. Standalone.," tells how printing through a hidden Chromium window gave way to a PDF engine written by hand in about 2,800 lines of TypeScript with no PDF library, and how owning the layout made a true page preview possible. The plugin is available at [github.com/eugenezimin/z-exporter](https://github.com/eugenezimin/z-exporter).
+
+Published on [DEV.to](https://dev.to/eugene-zimin/the-pdf-standalone-11g) on December 14, 2026.
+
 ---
 
 ### Infrastructure & Kubernetes
