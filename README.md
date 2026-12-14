@@ -13,7 +13,7 @@ Published on [Medium](https://medium.com/p/dde4307a8e9b) on March 4, 2024.
 #### Access to Google Cloud Virtual Machine through SSH
 A practical walkthrough for establishing a secure SSH connection to a Google Compute Engine virtual machine. It covers local SSH setup on Linux, macOS, and Windows, key pair generation with `ssh-keygen`, GCP-specific public key metadata requirements, and server-side hardening by disabling password authentication. A companion piece to the VM provisioning article above.
 
-Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access-remote-server-f12f94a8bec7) and [DEV.to](https://dev.to/eugene-zimin/configuring-ssh-to-access-remote-server-2ljk).
+Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access-remote-server-f12f94a8bec7) and [DEV.to](https://dev.to/eugene-zimin/access-to-google-cloud-virtual-machine-through-ssh-8k9).
 
 #### Configuring SSH to Access Remote Server
 The article guides configuring SSH to securely access remote servers like Google Cloud VMs. It covers generating SSH key pairs, adding the public key to the server, disabling password authentication, and customizing the SSH client configuration file for simplified connections and proxying through bastion hosts. Following these steps enables secure encrypted remote access.

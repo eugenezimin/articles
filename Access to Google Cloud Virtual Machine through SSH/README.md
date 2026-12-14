@@ -6,4 +6,4 @@ The bulk of the article covers local machine setup across all three major platfo
 
 A GCP-specific section covers the platform's requirement to append a JSON object with `userName` and `expireOn` fields to the public key before pasting it into the Compute Engine metadata. The article then addresses server-side hardening — disabling password-based authentication in `sshd_config` to eliminate the attack surface for brute-force attempts — and explains why cloud providers that enable password login by default are exposing users to unnecessary risk. By the end, readers have a fully secured, key-only SSH connection to their GCP virtual machine.
 
-Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access-remote-server-f12f94a8bec7) and [DEV.to](https://dev.to/eugene-zimin/configuring-ssh-to-access-remote-server-2ljk).
+Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access-remote-server-f12f94a8bec7) and [DEV.to](https://dev.to/eugene-zimin/access-to-google-cloud-virtual-machine-through-ssh-8k9).
