@@ -6,4 +6,4 @@ The article follows `ms-uninstall.sh` in the order it works. Apps are found by *
 
 Ten figures accompany the text: five Ghostty terminal captures of real dry runs on the author's Mac and five diagrams. They are rebuilt with `tools/capture.sh` (read-only, dry runs only) followed by `tools/render.sh`, with sources in `tools/src/`. The script lives in the [development-utilities](https://github.com/eugenezimin/development-utilities/tree/main/ms-uninstall) repository.
 
-Not yet published.
+Published on [DEV.to](https://dev.to/eugene-zimin/removing-microsofts-bloatware-12g7) on October 25, 2026.
