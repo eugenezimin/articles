@@ -46,13 +46,17 @@ copy-on-select = clipboard
 mouse-hide-while-typing = true
 ```
 
-Most of these lines are a matter of taste, but two of them changed how I work. The first is the `keybind` line, which turns Ghostty into a drop-down "quick terminal": wherever I am, whether in the browser, the editor, or a PDF, Cmd+` slides a terminal down from the top of the screen, and the same key sends it away again. After a week, I stopped opening terminal windows for quick commands altogether.
+Most of these lines are a matter of taste, but two of them changed how I work. The first is the `keybind` line, which turns Ghostty into a drop-down "quick terminal": wherever I am, whether in the browser, the editor, or a PDF, ``Cmd+` `` slides a terminal down from the top of the screen, and the same key sends it away again. After a week, I stopped opening terminal windows for quick commands altogether.
 
 The second is the shell integration line. I keep Ghostty's integration on, but switch off its tab titles with `no-title`, because I like my tabs to tell me a little more. A small zsh hook in `conf.d/60-ghostty-title.zsh` names each tab after the folder, the git branch, and the command that's running, so a tab reads, for example, `acme-api - main - cargo`. With five tabs open, that's the difference between finding the right one at a glance and clicking through all of them. The `ssh-terminfo` feature, finally, quietly teaches remote hosts about Ghostty's terminal type, so colours and keys keep working when I SSH into a server.
 
 ## 2. Keeping the home folder clean
 
 By default, zsh reads `~/.zshrc`, `~/.zprofile`, `~/.zsh_history`, and friends, all straight from your home folder. The trick is a single variable, `ZDOTDIR`, which tells zsh where to look instead.
+
+![The home folder before the switch](screenshots/home-before.png)
+
+*Figure 2: The home folder before the switch, where Oh My Zsh and Powerlevel10k have left nine zsh files and folders in `~`. The listings in Figures 2 to 4 use demo values.*
 
 The only zsh file left in `~` is a three-line `~/.zshenv`:
 
@@ -64,15 +68,19 @@ export ZDOTDIR="$HOME/.config/zsh"
 
 The nice part is that macOS plays along. `/etc/zshrc` sets `HISTFILE=${ZDOTDIR:-$HOME}/.zsh_history`, and Terminal's session files go to `${ZDOTDIR:-$HOME}/.zsh_sessions`, so both follow you into `~/.config/zsh` with no extra config.
 
+![The home folder after the switch](screenshots/home-after.png)
+
+*Figure 3: The same home folder after the `ZDOTDIR` switch, where `.zshenv` is the only zsh file left.*
+
 Everything else now lives together in `~/.config/zsh`: the `.zshrc` and `.zprofile`, the plugin list, and a `conf.d/` folder with small numbered files for options, environment variables, aliases, and functions. Instead of scrolling through one long file, I open the one file that's about the thing I want to change. API keys and tokens get a file of their own, `.zsh_secrets`, readable only by me (chmod 600) and never copied into the repository, so I can share my dotfiles without worrying about leaking anything. Caches stay out of sight as well: starship and the greeting write to `~/.cache`, and antidote keeps its plugin clones in `~/Library/Caches/antidote`.
+
+![The zsh setup in ~/.config/zsh](screenshots/zsh-config.png)
+
+*Figure 4: The rest of the zsh setup, gathered in `~/.config/zsh`.*
 
 There's one catch I ran into myself. After the switch, the old `~/.zsh_history` and `~/.zsh_sessions` are still sitting in your home folder, but nothing reads them anymore, so your shell suddenly seems to have forgotten every command you ever typed. The fix is to move the history over *before* you open your first new shell (`mv ~/.zsh_history ~/.config/zsh/`), and then delete `~/.zsh_sessions`. In the same spirit, keep in mind that an old `~/.zshrc` is silently ignored once `ZDOTDIR` is set, which can be confusing if you forget it's there.
 
 And if you'd like to go further, many other tools can be convinced to move out, too. Rust, for example, reads `CARGO_HOME` and `RUSTUP_HOME`, and npm reads `NPM_CONFIG_CACHE`. The trick is to set these in `$ZDOTDIR/.zshenv` *before* installing the tool. Otherwise, you'll need to move the existing folders yourself.
-
-![A clean home folder](screenshots/home-clean.png)
-
-*Figure 2: The home folder before (Oh My Zsh and Powerlevel10k, everything in `~`) and after the `ZDOTDIR` switch, where a single `.zshenv` is left. The listings are demo values.*
 
 ## 3. Antidote: plugins without a framework
 
@@ -96,15 +104,39 @@ Day to day, I hardly think about antidote at all. When I add a line to the list,
 
 Finally, starship draws a two-line prompt modelled on Powerlevel10k's "lean" style. Line one shows the path and git state. Line two holds the `❯` input marker, with status and project information on the right.
 
-![Prompt in different folders and git states](screenshots/prompt-gallery.png)
+![Prompt in a repo with local changes](screenshots/prompt-git-status.png)
 
-*Figure 3: The prompt in different repos: local changes, a deep subfolder, a detached tag, a rebase in progress, and a read-only folder.*
+*Figure 5: The prompt in a repo with local changes, showing the package and Rust versions on the right.*
 
-The first line is where the git information lives, and it's the part I'd miss most. In the top row of the figure, `⇡2 +1 !2 ?1 *1` tells me, without typing `git status`, that I have two commits I haven't pushed, one staged file, two modified files, an untracked file, and something stashed. A clean repo shows nothing but the branch name, so when the line is short, I know I'm done.
+The first line is where the git information lives, and it's the part I'd miss most. In Figure 5, `⇡2 +1 !2 ?1 *1` tells me, without typing `git status`, that I have two commits I haven't pushed, one staged file, two modified files, an untracked file, and something stashed. A clean repo shows nothing but the branch name, so when the line is short, I know I'm done.
+
+![Prompt on a detached tag](screenshots/prompt-detached-tag.png)
+
+*Figure 6: A detached checkout of a tag, which the prompt shows as the commit hash and the tag name.*
+
+![Prompt during a rebase](screenshots/prompt-rebase.png)
+
+*Figure 7: A rebase in progress, which stays flagged in red until it's finished.*
 
 The path took the most work to get right. Long paths are hard to read, but cutting them down too far loses track of which project I'm in. So parent folders are shortened to a single letter, while the repo root and the current folder stay whole: deep inside a project, the prompt reads `~/D/acme-api/s/h/auth`. Starship can't do this on its own, so a small pure-zsh function in `prompt.zsh` works out the pieces before each prompt.
 
+![Prompt deep inside a project](screenshots/prompt-deep-path.png)
+
+*Figure 8: Deep inside a project, where parent folders shrink to a single letter while the repo root and the current folder stay whole.*
+
+![Prompt in a read-only folder](screenshots/prompt-read-only.png)
+
+*Figure 9: A read-only folder, marked with a lock after its path.*
+
 The right side stays empty most of the time and only fills in when there's something worth saying, like a failed command's exit code, a command that ran longer than three seconds, or the package and language versions in a project folder. If you ever wonder what a symbol means or why the prompt feels slow, `starship explain` and `starship timings` will tell you.
+
+![Prompt after a slow command](screenshots/prompt-duration.png)
+
+*Figure 10: A command that ran longer than three seconds, with its duration shown on the right.*
+
+![Prompt after a failed command](screenshots/prompt-exit-code.png)
+
+*Figure 11: A failed command, which turns the `❯` red and puts its exit code on the right.*
 
 ## Final words
 
