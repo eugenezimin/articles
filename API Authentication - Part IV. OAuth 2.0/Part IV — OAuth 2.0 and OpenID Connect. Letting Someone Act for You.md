@@ -1,6 +1,6 @@
-# Part IV — OAuth 2.0 and OpenID Connect: Letting Someone Act for You
+# Part IV — OAuth 2.0: Letting Someone Act for You
 
-The first three parts of this series answered one question: _who are you?_ This final part answers a harder one: _how do you let an app act on your behalf without ever handing it your password?_ **OAuth 2.0**is the framework that solves that problem — delegated, limited access — and **OpenID Connect** is the thin layer added on top that turns it into a way to log in. Together they are the quiet machinery behind nearly every "Connect your account" and "Sign in with…" button on the internet.
+The first three parts of this series answered one question: *who are you?* This part answers a harder one: *how do you let an app act on your behalf without ever handing it your password?* **OAuth 2.0** is the framework that solves that problem — delegated, limited access — and it is the quiet machinery behind nearly every "Connect your account" button on the internet. (Those "Sign in with…" buttons? They run on a thin layer built *on top* of OAuth — and that layer gets the next article all to itself.)
 
 ## Where We've Been, and the Question That's Left
 
@@ -32,7 +32,7 @@ You are happy for PrintMyPics to see your photos. So how does CloudVault let it 
 
 The obvious idea is the one a beginner reaches for instinctively: **just give PrintMyPics your CloudVault username and password.** It logs in as you, downloads the photos, done.
 
-This is so common mistake that security engineers have a name for it — the **password anti-pattern**. An _anti-pattern_ is a solution that looks reasonable, gets used often, and is quietly wrong. This one is wrong in at least four distinct ways, and they are worth separating out, because OAuth was designed to fix each of them in turn.
+This mistake is so common that security engineers have a name for it — the **password anti-pattern**. An _anti-pattern_ is a solution that looks reasonable, gets used often, and is quietly wrong. This one is wrong in at least four distinct ways, and they are worth separating out, because OAuth was designed to fix each of them in turn.
 
 **1. It grants _total_ access, not the access you meant.** You wanted PrintMyPics to _read your photos_. But your CloudVault password doesn't unlock "the photos" — it unlocks _your entire account_. The same password that reads photos can also delete files, read your private documents, change your account settings, and lock you out. There is no way to hand over a _slice_ of your account. The password is all-or-nothing.
 
@@ -74,7 +74,7 @@ So we'll spend a moment getting them straight, anchored to the PrintMyPics scena
 
 **2. The Client — the app that wants in.** The Client is the application requesting access to your data. Here, that's **PrintMyPics**. Note the word carefully: in OAuth, "client" does _not_ mean _you_ or your browser — it means the _third-party application_ asking to act on your behalf. This is the single most common naming mix-up in OAuth, so it's worth fixing now: **the Client is the company that wants something.**
 
-**3. The Resource Server — where your the data lives.** The Resource Server is the system that actually holds your data and answers requests for it. In our scenario, that's the part of **CloudVault** that stores and serves photos. When PrintMyPics finally downloads your pictures, the Resource Server is what hands them over — but only when shown a valid access token.
+**3. The Resource Server — where your data lives.** The Resource Server is the system that actually holds your data and answers requests for it. In our scenario, that's the part of **CloudVault** that stores and serves photos. When PrintMyPics finally downloads your pictures, the Resource Server is what hands them over — but only when shown a valid access token.
 
 **4. The Authorization Server — the gatekeeper.** The Authorization Server is the system that knows _you_, checks your password, asks for your consent, and — if all is well — issues the access token. This is also part of **CloudVault**, but it's worth thinking of as a separate desk: its job is not to store photos but to _verify identity and grant permission_.
 
@@ -97,7 +97,7 @@ That key card is the **access token**. Notice the properties it has, and that a
 
 Those four properties are exactly the four failures of the password anti-pattern from Section 1, turned around. The whole point of OAuth is to issue a credential that behaves like a hotel key card instead of a master key.
 
-![[The Hotel Analogy - Mapping Auth Roles and Tokens.png]]Figure 3. The four roles of OAuth, and the hotel front-desk analogy
+![[The Hotel Analogy - Mapping Auth Roles and Tokens.png]]Figure 4. The four roles of OAuth, and the hotel front-desk analogy
 
 ### A note on the access token
 
@@ -105,7 +105,7 @@ You've now met the access token twice — as the key card here, and as the scope
 
 An **access token** is a string the Client attaches to each request it makes to the Resource Server, exactly the way an API key was attached in Part II. It is, in OAuth's terms, a **bearer token** — whoever bears it can use it, a property we examined at length with JWTs. Often the access token _is_ a JWT, carrying scopes and an expiry inside itself for stateless verification; sometimes it's an opaque reference string the Resource Server looks up for. OAuth in this case deliberately doesn't mandate which. What OAuth _does_ define is not the token's format but the **process** — the careful sequence by which that token gets issued to the right Client, with your consent, without your password ever reaching the wrong hands.
 
-![[The Access Token and Bearer Token Concepts.png]]Figure 4. The Access Token and Bearer Token Concepts
+![[The Access Token and Bearer Token Concepts.png]]Figure 5. The Access Token and Bearer Token Concepts
 
 That process has a name: the **Authorization Code flow**. With the four roles in hand, we can finally walk through it step by step.
 
@@ -252,3 +252,4 @@ Client-->>Browser: Render data to User Interface
 
 Browser-->>User: Display requested resource
 ```
+
