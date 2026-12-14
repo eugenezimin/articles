@@ -74,7 +74,7 @@ In this section, we'll walk through the process of creating an instance from the
 #### Log in to the Google Cloud Console
 
 Open your web browser and navigate to the [Google Cloud Console](https://console.cloud.google.com/)). Log in with your Google Cloud account credentials and click to Console.
-![Image](./images/./images/1-google-cloud-login.png)
+![Image](./images/1-google-cloud-login.png)
 #### Navigate to the Compute Engine section
 
 From the Cloud Console dashboard, navigate to the Compute Engine section and click on "Create a VM". You can find it under the "Products" section below or in under the "Computing" heading in the navigation menu on the left-hand side.
