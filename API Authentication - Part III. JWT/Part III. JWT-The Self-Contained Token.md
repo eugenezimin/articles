@@ -22,7 +22,7 @@ For most applications, one database lookup per request is perfectly fine. But co
 
 All three answers live in the database, not in the key. So _every single request_ triggers a roundtrip before any real work happens.
 
-![[API Keys and Database Roundtrips.png]]Figure 1. API Keys and Database Roundtrips
+![API Keys and Database Roundtrips](images/API%20Keys%20and%20Database%20Roundtrips.png)Figure 1. API Keys and Database Roundtrips
 
 This becomes a problem at scale in two specific situations:
 
@@ -30,7 +30,7 @@ This becomes a problem at scale in two specific situations:
     
 2. **Distributed systems.** Modern applications are often split into many small, independent services (commonly called **microservices** — a single application built as a collection of small, separately running programs that talk to each other). If a request passes through five services, and each one independently re-checks the caller's identity against the database, that's five roundtrips for one user action. The database becomes a bottleneck that every service depends on.
   
-![[API Key Validation Scaling Problem.png]]Figure 2. API Key Validation Scaling Problem
+![API Key Validation Scaling Problem](images/API%20Key%20Validation%20Scaling%20Problem.png)Figure 2. API Key Validation Scaling Problem
 
 The deeper issue is **state**. A server that must consult a database to understand a credential is a **stateful** server — it cannot make a decision on its own. It always needs the back room.
 
@@ -38,7 +38,7 @@ The deeper issue is **state**. A server that must consult a database to underst
 
 JWT flips the model. Instead of handing the server a meaningless ticket and forcing it to look up the details, JWT hands the server a ticket that _has the details printed on it_ — and stamped in a way that proves the printing wasn't forged.
 
-![[JWT and Stateless Validation.png]]Figure 3. JWT and Stateless Validation
+![JWT and Stateless Validation](images/JWT%20and%20Stateless%20Validation.png)Figure 3. JWT and Stateless Validation
 
 To stay with the analogy: a JWT is less like a coat-check number and more like a **boarding pass**. A boarding pass already states your name, your flight, your seat, and your boarding time, right there on the paper. The gate agent doesn't phone headquarters to look you up — they read the pass and check that it's genuine. The information travels _with_ the traveler.
 
@@ -46,7 +46,7 @@ This property has a precise name. A server that can validate a token using only 
 
 > An API key keeps the metadata in the database and gives you a pointer to it. A JWT puts the metadata in the token and gives you a way to trust it.
 
-![[API versus JWT comparison.png]]Figure 4. API Keys vs. JWT comparison
+![API versus JWT comparison](images/API%20versus%20JWT%20comparison.png)Figure 4. API Keys vs. JWT comparison
 
 That trade is powerful, but — as Part III will explore honestly — it is not free. Information printed on a token cannot be un-printed, which creates a genuine difficulty when you need to cancel a token early.
 
@@ -133,7 +133,7 @@ This leads to the single most important — and most misunderstood — fact abou
 
 > **The contents of a JWT are not secret.** Anyone who holds the token can decode the header and payload and read everything inside. The signature stops people from _changing_ a token; it does nothing to _hide_ it.
 
-![[JWT Decoding vs Hiding Secrets.png]]Figure 5. JWT Decoding vs. Hiding Secrets
+![JWT Decoding vs Hiding Secrets](images/JWT%20Decoding%20vs%20Hiding%20Secrets.png)Figure 5. JWT Decoding vs. Hiding Secrets
 
 We'll return to the security consequences of this later. For now, just hold onto it: a JWT protects against forgery, not against reading. Never put a password, a credit-card number, or any other secret inside it.
 
@@ -174,7 +174,7 @@ The third segment is the only part that is genuinely cryptographic — and it's 
 
 Here is the problem the signature solves. We just established that anyone holding a token can read the payload. But could they also _change_ it — swap `"sub": "12345"` for `"sub": "99999"` and impersonate another user? The answer is **"YES"**. Does it stay hidden? And the most important answer is here - **"NO"**, as the signature is what makes that attack fail because it becomes easily recognizable and server knows how to react on it.
 
-![[JWT Forgery Protection - The Signature.png]]Figure 6. JWT Forgery Protection - The Signature
+![JWT Forgery Protection - The Signature](images/JWT%20Forgery%20Protection%20-%20The%20Signature.png)Figure 6. JWT Forgery Protection - The Signature
 
 When the server first creates the token, it performs a calculation. It takes the encoded header and the encoded payload, joins them with a dot, and feeds that — together with a **secret key that only the server knows** — into a one-way mathematical function. For our `HS256` example, that function is **HMAC-SHA256**. The output is the signature:
 
@@ -192,7 +192,7 @@ Two properties of this function are what make the whole scheme work:
 
 So when an attacker edits the payload to say `"sub": "99999"`, the signature attached to the token no longer matches the modified content. When the server recomputes the signature from the tampered payload and compares it to the one in the token, the two don't match — and the token is rejected. Because the attacker doesn't have the secret key, they can't produce a fresh, valid signature for their forged payload either.
 
-![[JWT Signature- The Key to Integrity and Honesty.png]]Figure 7. JWT Signature- The Key to Integrity and Honesty
+![JWT Signature- The Key to Integrity and Honesty](images/JWT%20Signature-%20The%20Key%20to%20Integrity%20and%20Honesty.png)Figure 7. JWT Signature- The Key to Integrity and Honesty
 
 And this is the core idea worth carrying out of this section:
 
@@ -368,7 +368,7 @@ We now know what a token _says_. The next question is _how_ it proves it — 
 
 Every JWT signing algorithm belongs to one of two families. The difference between them is the difference between a shared password and a wax seal.
 
-![[JWT Signing - Symmetric vs. Asymmetric.png]]Figure 9. JWT Signing - Symmetric vs. Asymmetric
+![JWT Signing - Symmetric vs. Asymmetric](images/JWT%20Signing%20-%20Symmetric%20vs.%20Asymmetric.png)Figure 9. JWT Signing - Symmetric vs. Asymmetric
 
 A **symmetric** algorithm uses **one secret key for both jobs** — creating the signature and checking it. The same key signs and verifies. It's like a password shared between two parties: whoever knows it can both lock and unlock.
 
@@ -411,7 +411,7 @@ Recall the microservices picture from Figure 1 — an application split into man
 - The **public key is distributed** to all twelve verifying services. It's not a secret; if one leaks, nothing is compromised, because a public key cannot forge anything.
 - Verifying services can do their job — confirming a token is genuine — without ever holding the power to create one.
 
-![[Token Validation in Microservices - Securing the Keys.png]]Figure 10. Token Validation in Microservices - Securing the Keys
+![Token Validation in Microservices - Securing the Keys](images/Token%20Validation%20in%20Microservices%20-%20Securing%20the%20Keys.png)Figure 10. Token Validation in Microservices - Securing the Keys
 
 This is the central insight of the section, and it's worth stating plainly:
 
@@ -566,7 +566,7 @@ This is the pattern most production systems actually implement, and it resolves 
 - **The access token** is a JWT, short-lived (say, 15 minutes). It rides along with every API request and does the real authorization work. Being a JWT, it is verified statelessly — fast, local, no database. If stolen, it's dangerous for only 15 minutes.
 - **The refresh token** is long-lived (days or weeks), but it is **not** used for ordinary API calls. Its _only_ power is to ask the authentication server for a fresh access token. It is sent rarely, to one endpoint only, and it is typically a stored, **revocable** credential — the auth server _does_ keep a record of it.
 
-![[Access & Refresh Token Split Pattern.png]]Figure 11. Access & Refresh Token Split Pattern
+![Access & Refresh Token Split Pattern](images/Access%20%26%20Refresh%20Token%20Split%20Pattern.png)Figure 11. Access & Refresh Token Split Pattern
 
 The whole lifecycle is as follows:
 
@@ -656,7 +656,7 @@ Here is the attack, step by step:
 
 Now everything depends on one line of the server's code. A **naively written verifier** reads the header, sees `"alg": "none"`, and reasons: _"The header says this token is unsigned, so there is no signature to check. No signature to check means nothing fails. Token accepted."_
 
-![[JWT alg Attack.png]]Figure 12. JWT Attack with "alg" set to "none"
+![JWT alg Attack](images/JWT%20alg%20Attack.png)Figure 12. JWT Attack with "alg" set to "none"
 
 The forged token sails through. The attacker is now `admin`. They never needed the secret key, never broke any cryptography — they simply **let the token tell the server how to verify it**, and the token, under attacker control, said "don't bother."
 
@@ -684,7 +684,7 @@ Recall the asymmetric model: with RS256, the server signs with a **private key*
 
 Now picture a server configured for RS256 but with a careless verifier that accepts whatever algorithm the header names. An attacker takes the **public key** — which is freely available — and uses it as if it were an **HS256 shared secret**. They forge a token, set the header to `"alg": "HS256"`, and sign it using the public key as the HMAC secret.
 
-![[RS256:HS256 Key Confusion Attack Path.png]]Figure 13. RS256/HS256 Key Confusion Attack Path
+![RS256:HS256 Key Confusion Attack Path](images/RS256%3AHS256%20Key%20Confusion%20Attack%20Path.png)Figure 13. RS256/HS256 Key Confusion Attack Path
 
 When the token arrives, the confused server sees `alg: HS256`, fetches its RS256 public key as the "secret," runs the HS256 check — and it passes. The attacker has forged a valid token using only public information.
 
@@ -820,7 +820,7 @@ And yet, for all three of these methods, notice what they have in common. Basic 
 
 They are mechanisms of _authentication_ — proving identity. Each one assumes the party presenting the credential is the party it belongs to, acting on its own behalf.
 
-![[Authentication- Proving Identity vs. Delegation- Safely Granting Third-Party Access.png]]Figure 14. Authentication vs. Authorization
+![Authentication- Proving Identity vs. Delegation- Safely Granting Third-Party Access](images/Authentication-%20Proving%20Identity%20vs.%20Delegation-%20Safely%20Granting%20Third-Party%20Access.png)Figure 14. Authentication vs. Authorization
 
 But a great deal of the modern web does not work that way. When you let a photo-printing service reach into your cloud storage, or allow an analytics dashboard to read your calendar, something more delicate is happening. You are granting _a third party_ access to _your_ resources — and you would never dream of handing them your password to do it.
 
