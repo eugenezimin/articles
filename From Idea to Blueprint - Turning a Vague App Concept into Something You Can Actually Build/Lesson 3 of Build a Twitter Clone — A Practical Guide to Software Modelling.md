@@ -14,7 +14,7 @@ That moment has arrived. But it's worth pausing for a second to notice what's di
 
 In [Lesson 1](https://dev.to/eugene-zimin/from-idea-to-blueprint-turning-a-vague-app-concept-into-something-you-can-actually-build-1a60), we introduced the idea of three diagrams - a flowchart, a functional diagram, and a sequence diagram - as three lenses on a single system. We explained the mental model, argued for the order, and left it there. No diagrams were actually drawn, and that was deliberate: a diagram drawn before the project is bounded and the data understood is a diagram you'll redraw.
 
-![[Ready to draw.png]] Figure 1. The Foundation Is Ready
+![Ready to draw](images/Ready%20to%20draw.png) Figure 1. The Foundation Is Ready
 
 In [Lesson 2](https://dev.to/eugene-zimin/the-blueprint-beneath-the-blueprint-designing-data-model-and-choosing-its-database-3bhl), we did the bounding. We read `Bird`'s three use cases for data clues, named two entities (`User` and `Message`), defined five tables across two databases (`ums` and `twitter`), and established the relationships that tie them together. The schema is real now: a `messages` row has a specific shape - an `id`, a `content` field capped at 280 characters, an `author_id`pointing to a row in `ums.users`, and a `created_at` timestamp. The `users` row has a shape too. Every "save the message" step in every diagram we draw will refer to something concrete.
 
@@ -108,7 +108,7 @@ Arrange the steps top to bottom, connect them with arrows, and label every arrow
 
 ### The flowchart
 
-![[flowchart - post message.drawio.png]]
+![flowchart - post message](images/flowchart%20-%20post%20message.drawio.png)
 Figure 3. Flowchart for "Post a message"
 
 ### What this diagram tells us - and what it doesn't
@@ -152,7 +152,7 @@ This gives us four components: the **Frontend Client**, the **Twitter Service*
 
 ### The functional diagram
 
-![[functional diagram.drawio.png]] 
+![functional diagram](images/functional%20diagram.drawio.png) 
 Figure 4. Functional diagram for `Bird`
 
 The diagram reads as a set of named blocks connected by labelled arrows. The arrows carry the nature of the relationship - not the step-by-step logic (that's the flowchart's job) but the structural dependency: the Frontend Client sends requests to the Twitter Service; the Twitter Service calls UMS to validate the user; the Twitter Service reads and writes MySQL directly. Each arrow represents a real, named communication channel in the codebase - HTTP on `:9001` for the UI-to-service call, `WebClient` for the service-to-service call, JDBC for the database connection.
@@ -282,7 +282,7 @@ Same check. Three levels of resolution. You could point at the diamond in the fl
 
 That property is **traceability**: the ability to follow a single requirement from its highest-level expression down to its lowest-level implementation without losing the thread. It's what separates a set of diagrams that decorate a document from a set that actually functions as a blueprint.
 
-![[One Feature, Three Views - The Permission Check Traced.jpg]]Figure 6. One feature, three views - the permission check traced across all three diagrams
+![One Feature, Three Views - The Permission Check Traced](images/One%20Feature%2C%20Three%20Views%20-%20The%20Permission%20Check%20Traced.jpg)Figure 6. One feature, three views - the permission check traced across all three diagrams
 
 Notice also what traceability reveals in the other direction. The sequence diagram shows that the `403 Forbidden` response travels back through `MessageController` before reaching the client - a detail invisible in both the flowchart (which just says "Error → END") and the functional diagram (which shows `MessageController` connected to `GlobalExceptionHandler` without explaining when). The diagrams don't just repeat each other. Each one completes the picture in a direction the others leave open.
 

@@ -12,7 +12,7 @@ Where, exactly, would you put your cursor?
 
 That question is harder than it looks, and the difficulty isn't about programming skill. It's that the instruction isn't actually buildable. "Build a Twitter clone" is a _wish_. It tells you the destination but none of the road. Before a single line of code makes sense, that wish has to be transformed into something with edges, parts, and order — a **blueprint**.
 
-![[From Idea to the Plan.png]]Figure 1. From Idea to Blueprint
+![From Idea to the Plan](images/From%20Idea%20to%20the%20Plan.png)Figure 1. From Idea to Blueprint
 
 This lesson is about making that transformation, and doing it with a tool most people underrate: the humble diagram.
 
@@ -27,7 +27,7 @@ A sentence like "build a Twitter clone" hides an enormous number of decisions. C
 
 None of these answers live in the original sentence. They have to be _decided_, and a working app is really just the sum of hundreds of such decisions made consistent with one another. The gap between "an idea" and "a plan" is precisely the gap of unmade decisions — and code is a terrible place to discover you forgot one.
 
-![[Idea vs. BluePrint.png]]Figure 2. Why Idea is not Enough
+![Idea vs. BluePrint](images/Idea%20vs.%20BluePrint.png)Figure 2. Why Idea is not Enough
 
 > A blueprint isn't bureaucracy. It's the cheapest place to be wrong. Moving a wall on paper costs a pencil eraser; moving it after the concrete is poured costs a demolition crew.
 
@@ -53,7 +53,7 @@ Across this lesson you'll meet **three kinds of diagrams**, and the order matte
 2. **Structure** — _What parts must exist to make that behaviour possible?_ We'll capture this with a **functional diagram** (also called a block diagram): the system broken into its major components.
 3. **Interaction** — _How do those parts actually talk to each other at runtime?_ We'll capture this with a **sequence diagram**: the precise back-and-forth of messages between components.
 
-![[The Cube.png]]
+![The Cube](images/The%20Cube.png)
 Figure 3. The Cube
 
 Behaviour first, then the structure that delivers it, then the detailed conversation inside that structure. Each diagram is derived from the one before — you'll watch structure literally _fall out of_ behaviour rather than being invented from thin air.
@@ -86,7 +86,7 @@ Run that test and most of the obvious features fall away. Likes? The app still w
 
 This gives us our scope. We'll describe it as a short list of **use cases** — a use case is simply _one complete thing a user can accomplish with the app_, named from the user's point of view. Use cases are the raw material everything else in this lesson is derived from, so naming them precisely matters.
 
-![[Less is More.png]]Figure 4. Defining the MVP - Minimal Viable Product
+![Less is More](images/Less%20is%20More.png)Figure 4. Defining the MVP - Minimal Viable Product
 
 For now, `Bird` has exactly three use cases:
 
@@ -132,7 +132,7 @@ Every software system can be interrogated from three angles. Each diagram type i
 
 Notice that none of these is "more correct" than the others. A flowchart can't tell you what components to build; a functional diagram can't tell you what happens when input is invalid. They are not competing descriptions — they are **complementary** ones. You need all three because no single one is complete.
 
-![[Behaviour, Structure, Interaction - 3 Diagram Types for Multi-Dimensional Software Modelling.png]]
+![Behaviour, Structure, Interaction - 3 Diagram Types for Multi-Dimensional Software Modelling](images/Behaviour%2C%20Structure%2C%20Interaction%20-%203%20Diagram%20Types%20for%20Multi-Dimensional%20Software%20Modelling.png)
 Figure 4. Behaviour, Structure, Interaction - 3 Diagram Types for Multi-Dimensional Software Modelling
 
 > **An analogy.** Think of how you'd describe a car. _Behaviour:_ "you press the pedal, fuel ignites, the wheels turn." _Structure:_ "it has an engine, a transmission, four wheels, a fuel tank." _Interaction:_ "the engine sends torque to the transmission, which sends it to the axle." Each description is true. Each is useless on its own. Together, they let you actually understand — or build — the car.

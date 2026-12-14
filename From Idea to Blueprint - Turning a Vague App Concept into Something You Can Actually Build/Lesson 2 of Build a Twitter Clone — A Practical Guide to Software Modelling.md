@@ -14,7 +14,7 @@ You need to consider the following - the flowchart for posting a message will ev
 - What does "the author" even mean to the system - a row in a table somewhere, or just a string?
 - If the same author posts twice, how does the system know both messages belong to the same person?
 
-![[message confusion.jpg]]Figure 1. What is the Message?
+![message confusion](images/message%20confusion.jpg)Figure 1. What is the Message?
 
 A diagram that leaves those questions open isn't a blueprint. It's a sketch - useful for thinking, but not yet useful for building. The answers live in the **data model**: the formal description of what the system stores, and how the pieces of stored information relate to one another.
 
@@ -37,7 +37,7 @@ The answer is clear - it would work. In fact, it's how most beginner projects st
 - Message volume spikes. You want to move the `messages` table to faster storage, or archive old records. But the table is in the same database as your user credentials, which have entirely different performance and retention requirements. You can't move one without the other.
 - A colleague is working on authentication while you're working on the timeline feature. Both of you are making schema changes in the same database, to tables that are conceptually unrelated. You're in each other's way.
 
-![[all-in-one database.jpg]]Figure 2. All in one Database - Will it Work?
+![all-in-one database](images/all-in-one%20database.jpg)Figure 2. All in one Database - Will it Work?
 
 The deeper problem is this: a single database couples concerns that have no real reason to be coupled. They are in the same place not because they belong together, but because it was convenient to put them there. Convenience now, complexity later.
 
@@ -47,7 +47,7 @@ The solution is to give each distinct area of the problem its own data store - i
 
 This is a well-established pattern in software design called **[Database per Service](https://dev.to/eugene-zimin/database-per-service-as-a-design-pattern-44gi)**: each logical service or domain owns its storage, and the boundary between services is enforced at the data layer, not just at the code layer. The pattern makes the separation real and durable - you can't accidentally reach across a boundary you'd have to explicitly cross.
 
-![[Database per Service Design Pattern.jpg]]Figure 3. Database per Service Design Pattern
+![Database per Service Design Pattern](images/Database%20per%20Service%20Design%20Pattern.jpg)Figure 3. Database per Service Design Pattern
 
 For `Bird`, two domains emerge clearly once you ask the question:
 
@@ -69,7 +69,7 @@ The deeper principle at work here comes from **Domain-Driven Design** (DDD) - 
 
 DDD would describe `ums` and `twitter` as separate **bounded contexts**: distinct areas of the problem, each with its own vocabulary, rules, and data. The word _user_ in the identity context means something specific - an account with credentials, roles, and a session history. The word _author_ in the messaging context means something different - a source of content, identified by an ID, whose full identity details live elsewhere. These concepts correspond to the same human being, but they are different models of that person, serving different purposes. Keeping them in separate databases makes that distinction visible and enforces it.
 
-![[DDD BOUNDED CONTEXTS.jpg]]Figure 4. How DDD Helps and Works
+![DDD BOUNDED CONTEXTS](images/DDD%20BOUNDED%20CONTEXTS.jpg)Figure 4. How DDD Helps and Works
 
 > **An analogy.** Think of a hospital. The billing department and the medical records department both deal with the same patients - but they maintain completely separate files. The billing system doesn't need to know a patient's diagnosis; the medical records system doesn't need to know their payment history. Each department owns its data. Information is shared only when explicitly requested, through defined channels. The separation isn't bureaucracy - it's what keeps sensitive data appropriately contained, and what lets each department evolve independently.
 
@@ -235,7 +235,7 @@ Individual entities are only half the picture. A data model also defines how ent
 
 **A User can follow many Users, and be followed by many Users** (many-to-many). This is the social graph, modelled through the `subscriptions` table. To find everyone a user follows, query `subscriptions` where `subscriber_id` matches. To find everyone following a user, query where `producer_id` matches.
 
-![[types of relationships.jpg]]
+![types of relationships](images/types%20of%20relationships.jpg)
 
 > **The pattern to remember.** A one-to-many relationship is expressed by putting the "one" side's `id` as a field on the "many" side - the foreign key lives in the child table. A many-to-many relationship requires its own table, with one column for each side. Both patterns appear in `Bird`, and together they cover the vast majority of real-world data relationships you'll encounter.
 
