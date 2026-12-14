@@ -14,7 +14,7 @@ They are mechanisms of **authentication** — proving identity. And every one 
 
 When you let a photo-printing website reach into your Google Photos, or allow a budgeting app to read your bank transactions, or click "Sign in with GitHub" on a site that is not GitHub — something more delicate is happening. You are not proving _your own_ identity to a service. You are granting _a different company_ permission to touch _your_ data, held by _yet another_ company. Three parties, not two. And you would never dream of solving it the obvious way — by handing the middleman your password.
 
-![[Delegated Access - The Three-Party Problem.png]]Figure 1. Delegated Access - The Three-Party Problem
+![Delegated Access - The Three-Party Problem](images/Delegated%20Access%20-%20The%20Three-Party%20Problem.png)Figure 1. Delegated Access - The Three-Party Problem
 
 That problem — **how to grant a third party limited access to your resources without sharing your credentials** — is the subject of this article. It is the problem of **authorization** and **delegation**, and the answer is a framework called **OAuth 2.0**.
 
@@ -50,7 +50,7 @@ Step back and look at _why_ every one of those four failures happened. They al
 
 > The password is a credential built to answer **"are you the account owner?"** — a yes-or-no question. It carries no notion of _who is asking_, _what they want to do_, or _for how long_.
 
-![[Total Access Delegation Trap.png]]Figure 2. Total Access Delegation vs. Scoped Delegation
+![Total Access Delegation Trap](images/Total%20Access%20Delegation%20Trap.png)Figure 2. Total Access Delegation vs. Scoped Delegation
 
 To safely let PrintMyPics in, CloudVault would need a credential that can express things a password simply cannot:
 
@@ -78,7 +78,7 @@ So we'll spend a moment getting them straight, anchored to the PrintMyPics scena
 
 **4. The Authorization Server — the gatekeeper.** The Authorization Server is the system that knows _you_, checks your password, asks for your consent, and — if all is well — issues the access token. This is also part of **CloudVault**, but it's worth thinking of as a separate desk: its job is not to store photos but to _verify identity and grant permission_.
 
-![[The Four Roles of OAuth.png]]Figure 3. The Four Roles of OAuth
+![The Four Roles of OAuth](images/The%20Four%20Roles%20of%20OAuth.png)Figure 3. The Four Roles of OAuth
 
 Splitting CloudVault into two roles — a **Resource Server** that holds data and an **Authorization Server** that grants access — is not pedantry. It is the central design move of OAuth, and the reason will become clear shortly: the part that _checks your password_ and the part that _serves your files_ are deliberately kept separate, so your password only ever has to be shown to one of them.
 
@@ -97,7 +97,7 @@ That key card is the **access token**. Notice the properties it has, and that a
 
 Those four properties are exactly the four failures of the password anti-pattern from Section 1, turned around. The whole point of OAuth is to issue a credential that behaves like a hotel key card instead of a master key.
 
-![[The Hotel Analogy - Mapping Auth Roles and Tokens.png]]Figure 4. The four roles of OAuth, and the hotel front-desk analogy
+![The Hotel Analogy - Mapping Auth Roles and Tokens](images/The%20Hotel%20Analogy%20-%20Mapping%20Auth%20Roles%20and%20Tokens.png)Figure 4. The four roles of OAuth, and the hotel front-desk analogy
 
 ### A note on the access token
 
@@ -105,7 +105,7 @@ You've now met the access token twice — as the key card here, and as the scope
 
 An **access token** is a string the Client attaches to each request it makes to the Resource Server, exactly the way an API key was attached in Part II. It is, in OAuth's terms, a **bearer token** — whoever bears it can use it, a property we examined at length with JWTs. Often the access token _is_ a JWT, carrying scopes and an expiry inside itself for stateless verification; sometimes it's an opaque reference string the Resource Server looks up for. OAuth in this case deliberately doesn't mandate which. What OAuth _does_ define is not the token's format but the **process** — the careful sequence by which that token gets issued to the right Client, with your consent, without your password ever reaching the wrong hands.
 
-![[The Access Token and Bearer Token Concepts.png]]Figure 5. The Access Token and Bearer Token Concepts
+![The Access Token and Bearer Token Concepts](images/The%20Access%20Token%20and%20Bearer%20Token%20Concepts.png)Figure 5. The Access Token and Bearer Token Concepts
 
 That process has a name: the **Authorization Code flow**. With the four roles in hand, we can finally walk through it step by step.
 
@@ -142,7 +142,7 @@ This principle — request the narrowest permission that does the job — is cal
 
 Everyone has seen a consent screen, even if they never knew its name. It's the page that appears the moment you click "Connect to CloudVault" on the PrintMyPics website — a page that looks something like this:
 
-![[The Concent Window.png]]Figure 5. The consent screen — where the Resource Owner grants scoped access on the Authorization Server's own page
+![The Concent Window](images/The%20Concent%20Window.png)Figure 5. The consent screen — where the Resource Owner grants scoped access on the Authorization Server's own page
 
 This unremarkable little page is, in fact, the **single most important moment in all of OAuth**. It is the instant delegation actually happens — the point where you, the Resource Owner, look at exactly what is being asked and make a decision. Three things are worth noticing about it, because each one is a quiet fix for a flaw from Section 1.
 
