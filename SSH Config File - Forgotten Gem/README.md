@@ -7,5 +7,5 @@ The foundational section walks through the structure of a config file block-by-b
 The final section covers the more powerful capabilities that most developers never discover: `ProxyJump` for chaining connections through bastion hosts without manual tunnelling, `ServerAliveInterval` and `ServerAliveCountMax` for keeping idle connections from dropping, `ForwardAgent` for securely propagating SSH credentials through jump hosts, and `StrictHostKeyChecking` for controlling how unknown host keys are handled in automated pipelines. The article's closing point is that none of these features require any additional software — they are all built into OpenSSH and available wherever SSH is installed.
 
 
-Published on [DEV.to](https://dev.to/eugene-zimin/ssh-config-file-forgotten-gem-1339).
+Published on [DEV.to](https://dev.to/eugene-zimin/ssh-config-file-forgotten-gem-1339) on November 25, 2024.
 

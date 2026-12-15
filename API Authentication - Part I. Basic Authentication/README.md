@@ -6,4 +6,4 @@ With that context in place, the article dives into Basic Authentication — the 
 
 The article closes by weighing Basic Authentication's trade-offs. Its strengths are simplicity and near-universal support; its weaknesses are that credentials travel with every request, there is no built-in token expiry, and managing per-user passwords at scale becomes cumbersome. These limitations motivate the rest of the series: API Keys in Part II, JWTs in Part III, and OAuth 2.0 in Part IV. Suitable for developers who are new to API security or want a solid conceptual baseline before tackling more sophisticated mechanisms.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/practical-guide-to-api-authentication-part-i-basic-authentication-4ndn).
+Published on [DEV.to](https://dev.to/eugene-zimin/practical-guide-to-api-authentication-part-i-basic-authentication-4ndn) on December 1, 2024.

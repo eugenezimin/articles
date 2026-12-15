@@ -7,4 +7,4 @@ The core of the article is a mathematically honest but accessible walkthrough of
 The practical sections cover `ssh-keygen` invocations for each algorithm, key length recommendations, the role of passphrases in protecting the private key at rest, and the naming convention for key files in `~/.ssh/`. The article also explains key fingerprints — how they are derived and why they appear during first connection to a new host — and the `authorized_keys` file format on the server side. Throughout, the emphasis is on building a mental model accurate enough that readers can make informed choices rather than cargo-culting commands from Stack Overflow.
 
 
-Published on [DEV.to](https://dev.to/eugene-zimin/understanding-ssh-key-pairs-a-developers-guide-2eoo).
+Published on [DEV.to](https://dev.to/eugene-zimin/understanding-ssh-key-pairs-a-developers-guide-2eoo) on November 25, 2024.

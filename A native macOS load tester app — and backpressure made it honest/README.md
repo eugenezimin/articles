@@ -4,4 +4,4 @@ An article about building Requester, a real-time HTTP load testing app for macOS
 
 The article includes practical insights on pitfalls (like URLSession silently dropping custom headers) and demonstrates how a load tester's UI can make the truth about server bottlenecks immediately visible — when the "Received" line dips below "Sent," the endpoint is struggling.
 
-Published on [Medium](https://medium.com/@eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-6b72d946f4d0) and [DEV.to](https://dev.to/eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-38o9).
+Published on [Medium](https://medium.com/@eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-6b72d946f4d0) and [DEV.to](https://dev.to/eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-38o9) on June 6, 2026.

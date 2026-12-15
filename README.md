@@ -13,7 +13,7 @@ Published on [Medium](https://medium.com/p/dde4307a8e9b) on March 4, 2024.
 #### Access to Google Cloud Virtual Machine through SSH
 A practical walkthrough for establishing a secure SSH connection to a Google Compute Engine virtual machine. It covers local SSH setup on Linux, macOS, and Windows, key pair generation with `ssh-keygen`, GCP-specific public key metadata requirements, and server-side hardening by disabling password authentication. A companion piece to the VM provisioning article above.
 
-Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access-remote-server-f12f94a8bec7) and [DEV.to](https://dev.to/eugene-zimin/access-to-google-cloud-virtual-machine-through-ssh-8k9).
+Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access-remote-server-f12f94a8bec7) and [DEV.to](https://dev.to/eugene-zimin/access-to-google-cloud-virtual-machine-through-ssh-8k9) on November 25, 2024.
 
 #### Configuring SSH to Access Remote Server
 The article guides configuring SSH to securely access remote servers like Google Cloud VMs. It covers generating SSH key pairs, adding the public key to the server, disabling password authentication, and customizing the SSH client configuration file for simplified connections and proxying through bastion hosts. Following these steps enables secure encrypted remote access.
@@ -23,17 +23,17 @@ Published on [DEV.to](https://dev.to/eugene-zimin/configuring-ssh-to-access-remo
 #### Understanding SSH Key Pairs — A Developer's Guide
 A developer-focused deep dive into SSH key pairs that goes beyond key generation commands and explains the underlying cryptography. It walks through RSA's prime-number factoring problem, ECDSA's elliptic curve approach, and Ed25519's modern Edwards-curve design, with concrete algorithm comparisons and `ssh-keygen` invocations for each. Covers passphrases, key fingerprints, and the `authorized_keys` format on the server side.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/understanding-ssh-key-pairs-a-developers-guide-2eoo).
+Published on [DEV.to](https://dev.to/eugene-zimin/understanding-ssh-key-pairs-a-developers-guide-2eoo) on November 25, 2024.
 
 #### SSH Config File — Forgotten Gem
 An article dedicated to the `~/.ssh/config` file — a built-in OpenSSH tool that turns verbose SSH commands into short, memorable aliases. It demonstrates how to define named host profiles, apply wildcard patterns to groups of servers, and use advanced features such as `ProxyJump` for bastion-host chaining, `ForwardAgent`, and keep-alive settings. All without installing any additional software.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/ssh-config-file-forgotten-gem-1339).
+Published on [DEV.to](https://dev.to/eugene-zimin/ssh-config-file-forgotten-gem-1339) on November 25, 2024.
 
 #### Debugging SSH Connections — A Comprehensive Guide
 A systematic troubleshooting reference for SSH connection failures, structured around the five stages of an SSH handshake. It covers the most common error classes — connection refused, host key verification failures, and permission denied — with concrete diagnostic commands and annotated output for each. Cloud-specific scenarios (AWS security groups, GCP firewall rules) and server-side log reading are also addressed.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/debugging-ssh-connections-a-comprehensive-guide-1hoc).
+Published on [DEV.to](https://dev.to/eugene-zimin/debugging-ssh-connections-a-comprehensive-guide-1hoc) on November 26, 2024.
 
 ---
 
@@ -42,17 +42,17 @@ Published on [DEV.to](https://dev.to/eugene-zimin/debugging-ssh-connections-a-co
 #### API Authentication — Part I. Basic Authentication
 The opening article in the API authentication series, establishing the conceptual foundation by separating authentication (proving identity) from authorization (granting access). It explains how Basic Auth credentials are base64-encoded and transmitted via the `Authorization` header, demonstrates both client and server implementations in Python, and honestly addresses the mechanism's limitations — credentials on every request, no built-in expiry, base64 is not encryption.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/practical-guide-to-api-authentication-part-i-basic-authentication-4ndn).
+Published on [DEV.to](https://dev.to/eugene-zimin/practical-guide-to-api-authentication-part-i-basic-authentication-4ndn) on December 1, 2024.
 
 #### API Authentication — Part II. API Keys
 The second article in the series, introducing API Keys as a more scalable alternative to Basic Auth for machine-to-machine communication. It traces the mechanism's history through the mid-2000s public API boom and walks through a Python implementation that generates structured, cryptographically secure keys with embedded metadata. Covers rate limiting, usage analytics, and per-key permission scoping.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/api-authentication-part-ii-api-keys-2l51).
+Published on [DEV.to](https://dev.to/eugene-zimin/api-authentication-part-ii-api-keys-2l51) on December 2, 2024.
 
 #### API Authentication — Part III. JWT — The Self-Contained Token
 The third article in the series, explaining how JSON Web Tokens eliminate the database roundtrip required by API Keys by embedding all identity metadata directly inside the token and cryptographically signing it. It traces JWT's origins from the server-side session era through RFC 7519 (May 2015), introduces the JOSE family of standards, and is honest about the core trade-off: a JWT cannot be revoked before it expires. Sets up the need for OAuth 2.0 in Part IV.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/api-authentication-part-iii-jwt-tokens-3c6a), [Medium](https://medium.com/@eugene-zimin/api-authentication-part-iii-jwt-tokens-f511d5dfb43a), and [Habr](https://habr.com/en/articles/1036016/).
+Published on [DEV.to](https://dev.to/eugene-zimin/api-authentication-part-iii-jwt-tokens-3c6a), [Medium](https://medium.com/@eugene-zimin/api-authentication-part-iii-jwt-tokens-f511d5dfb43a), and [Habr](https://habr.com/en/articles/1036016/) on May 16, 2026.
 
 #### API Authentication — Part IV. OAuth 2.0: Letting Someone Act for You
 The fourth article in the series answers the question the first three parts left open, which is not who is calling but how to let an app act on your behalf without handing it your password. It starts with the password anti-pattern, the tempting habit of simply giving a third-party app your credentials, and shows why it fails four times over, since it grants the whole account, has to be stored by someone else, cannot be revoked for one app alone and doesn't survive two-factor authentication. OAuth 2.0 replaces the password with a scoped, time-limited access token issued after explicit consent, and the article names its four roles (Resource Owner, Client, Resource Server and Authorization Server), explains scopes and the consent screen as the part of the protocol a user actually sees, and ends where the Authorization Code flow begins. OpenID Connect, the identity layer behind every "Sign in with…" button, is left for the next article.
@@ -105,7 +105,7 @@ Published on [DEV.to](https://dev.to/eugene-zimin/leveraging-domain-driven-desig
 #### A native macOS load tester app — and backpressure made it honest
 An article about building Requester, a real-time HTTP load testing app for macOS written in Swift and SwiftUI. The piece explores three key design decisions: using a simple RPS-per-channel concurrency model, implementing honest backpressure (shedding requests instead of buffering them indefinitely), and leveraging Swift structured concurrency (`async`/`await`, actors, `TaskGroup`) to safely coordinate concurrent state. Includes practical insights on pitfalls like URLSession silently dropping custom headers, and demonstrates how a load tester's UI can make the truth about server bottlenecks immediately visible — when the "Received" line dips below "Sent," the endpoint is struggling.
 
-Published on [Medium](https://medium.com/@eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-6b72d946f4d0) and [DEV.to](https://dev.to/eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-38o9).
+Published on [Medium](https://medium.com/@eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-6b72d946f4d0) and [DEV.to](https://dev.to/eugene-zimin/a-native-macos-load-tester-app-and-backpressure-made-it-honest-38o9) on June 6, 2026.
 
 #### Building Pace Maker or how I did load testing
 An article about building Pace Maker, a small native macOS load tester in Swift and SwiftUI, designed as a fast, trustworthy feedback loop for backend developers rather than a heavyweight capacity-planning suite. Its central idea is separating pacing from concurrency: requests are released on a schedule derived from the target rate alone, pass through a bounded backlog to a fixed worker pool, and are admitted by an adaptive connection gate based on Little's law, with excess load shed and counted so the backpressure stays honest. The piece also covers measuring honestly (per-second normalization, error rate over finished requests, no partial-window spikes), composing real requests with a JSON-safe body editor, and a layered architecture whose transport adapters leave room for gRPC, WebSocket, and raw TCP.

@@ -6,4 +6,4 @@ At a technical level, the article contrasts the two-step lookup of Basic Auth (f
 
 The article also covers the operational advantages that make API Keys the default choice for many public APIs: straightforward rate limiting, usage analytics per key, and granular permission scoping. It is candid about the mechanism's remaining weakness — an API key is essentially a long password, and the server still must consult a database on every request to look up its associated permissions and status. That database roundtrip is precisely the problem that Part III (JWT) is designed to solve.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/api-authentication-part-ii-api-keys-2l51).
+Published on [DEV.to](https://dev.to/eugene-zimin/api-authentication-part-ii-api-keys-2l51) on December 2, 2024.

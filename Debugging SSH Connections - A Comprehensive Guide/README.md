@@ -6,5 +6,5 @@ The main body of the article works through the most common error classes with co
 
 The article rounds out with guidance on using SSH's built-in verbose modes (`-v`, `-vv`, `-vvv`) as a first-line diagnostic tool, and on reading server-side logs (`/var/log/auth.log` on Debian/Ubuntu, `journalctl -u sshd` on systemd systems) when the client-side output doesn't reveal enough. The overall approach is methodical — eliminate network issues first, then authentication issues, then configuration issues — and works just as well for a local homelab as for a production cloud environment.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/debugging-ssh-connections-a-comprehensive-guide-1hoc).
+Published on [DEV.to](https://dev.to/eugene-zimin/debugging-ssh-connections-a-comprehensive-guide-1hoc) on November 26, 2024.
 
