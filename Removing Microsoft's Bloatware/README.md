@@ -1,4 +1,4 @@
-# What Microsoft leaves behind on a Mac, and how to remove all of it
+# Removing Microsoft's Bloatware
 
 An article about why dragging Microsoft software to the Trash is not an uninstall, and about the script written to do the job properly. It opens with Microsoft AutoUpdate offering updates for apps that had already been deleted, and shows on a real Mac why that happens: a launch agent that runs at login and every two hours, a launch daemon, and a privileged helper that runs as root, all in `/Library` and outside every app bundle.
 
