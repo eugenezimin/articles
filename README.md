@@ -18,7 +18,7 @@ Published on [Medium](https://medium.com/@eugene-zimin/configuring-ssh-to-access
 #### Configuring SSH to Access Remote Server
 The article guides configuring SSH to securely access remote servers like Google Cloud VMs. It covers generating SSH key pairs, adding the public key to the server, disabling password authentication, and customizing the SSH client configuration file for simplified connections and proxying through bastion hosts. Following these steps enables secure encrypted remote access.
 
-Published on [DEV.to](https://dev.to/eugene-zimin/configuring-ssh-to-access-remote-server-2ljk), [Medium](https://medium.com/p/f12f94a8bec7), and [Substack](https://eugenezimin.substack.com/publish/posts/detail/143371896/share-center) on April 7, 2024.
+Published on [DEV.to](https://dev.to/eugene-zimin/configuring-ssh-to-access-remote-server-2ljk), [Medium](https://medium.com/p/f12f94a8bec7), and [Substack](https://eugenezimin.substack.com/p/configuring-ssh-to-access-remote) on April 7, 2024.
 
 #### Understanding SSH Key Pairs — A Developer's Guide
 A developer-focused deep dive into SSH key pairs that goes beyond key generation commands and explains the underlying cryptography. It walks through RSA's prime-number factoring problem, ECDSA's elliptic curve approach, and Ed25519's modern Edwards-curve design, with concrete algorithm comparisons and `ssh-keygen` invocations for each. Covers passphrases, key fingerprints, and the `authorized_keys` format on the server side.
